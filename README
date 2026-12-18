@@ -1,0 +1,55 @@
+VDR Plugin 'commands'
+=====================
+
+Written by: ChatGPT
+
+Description
+-----------
+
+This plugin allows external shell commands to be executed directly
+via VDR key macros without displaying a menu or an OSD.
+
+Up to ten commands (0-9) can be configured. Commands are executed
+asynchronously, with stdout and stderr redirected to /dev/null.
+
+Installation
+------------
+
+make
+make install
+
+On systems using vdrctl, the plugin can be enabled with:
+
+    vdrctl enable commands
+
+Restart VDR after enabling the plugin.
+
+Configuration
+-------------
+
+Create a commands.conf file in the VDR plugin configuration directory
+(e.g. /var/lib/vdr/plugins/commands.conf).
+
+Example:
+
+    # Number : Shell command
+    1 : /usr/local/bin/pip-toggle.sh
+    2 : /usr/local/bin/pip-swap.sh
+
+Add the corresponding entries to VDR's keymacros.conf:
+
+    Yellow @commands 1
+    Blue   @commands 2
+
+Commands are executed with the permissions of the VDR process.
+Changes to commands.conf require a VDR restart.
+
+License
+-------
+
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2 of the License, or
+(at your option) any later version.
+
+See the file COPYING for more information.

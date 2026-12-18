@@ -1,0 +1,10 @@
+VDR Plugin 'commands' Revision History
+--------------------------------------
+
+2026-12-17: Version 0.0.1
+
+- Initial release.
+- Support for up to ten configurable shell commands.
+- Direct invocation via VDR key macros.
+- Asynchronous execution without visible OSD.
+- Optional installation of the vdrctl configuration file.
